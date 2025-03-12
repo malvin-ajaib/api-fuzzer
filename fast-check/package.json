@@ -3,9 +3,15 @@
   "module": "index.ts",
   "type": "module",
   "devDependencies": {
-    "@types/bun": "latest"
+    "@faker-js/faker": "^9.6.0",
+    "@types/bun": "^1.2.4",
+    "fast-check": "^3.23.2"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "zod": "^3.24.2",
+    "zod-fast-check": "^0.10.1"
   }
 }
