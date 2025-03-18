@@ -1,8 +1,7 @@
-import { fetch } from "bun";
+import { fetch, sleep } from "bun";
 import { describe, it } from "bun:test";
 import fc, { VerbosityLevel } from "fast-check";
 import { signupArbitrary } from '@schemas/auth/signup.schema';
-import { sleep } from "bun";
 
 describe("Sign Up Fuzzer", async () => {
     it("should comply using sign up data from fuzzer", async () => {
