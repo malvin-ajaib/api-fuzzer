@@ -2,6 +2,7 @@ import { fetch } from "bun";
 import { describe, it } from "bun:test";
 import fc, { VerbosityLevel } from "fast-check";
 import { signupArbitrary } from '@schemas/auth/signup.schema';
+import { sleep } from "bun";
 
 describe("Sign Up Fuzzer", async () => {
     it("should comply using sign up data from fuzzer", async () => {
@@ -9,7 +10,7 @@ describe("Sign Up Fuzzer", async () => {
             fc.asyncProperty(
                 signupArbitrary,
                 async (data) => {
-                    const res = await fetch("https://stg-ht2.ajaib.tech/api/v8/signup/", {
+                    const res = await fetch(`${process.env.API_URL}api/v8/signup/`, {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
@@ -23,9 +24,10 @@ describe("Sign Up Fuzzer", async () => {
                     });
                     if(!res.ok) {
                         console.error(`Error Response: ${res.status} ${res.statusText}`);
-                        console.error(`Response Data: ${JSON.stringify(await res.json())}`);
+                        console.error(`Response Data: ${await res.text()}`);
                         console.error(`Request Data: ${JSON.stringify(data, null, 4)}`);
                     }
+                    await sleep(1000);
                 }
             ),
             { verbose: VerbosityLevel.VeryVerbose },
