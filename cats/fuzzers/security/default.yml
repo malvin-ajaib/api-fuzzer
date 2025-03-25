@@ -1,0 +1,9 @@
+all:
+    test_1:
+      description: "Run Default Security Fuzzer Scenarios"
+      name: "DefaultSecurityFuzzer"
+      expectedResponseCode: 400
+      httpMethod: all
+      targetFieldTypes:
+        - http_body
+      stringsFile: fuzzers/security/main.txt
