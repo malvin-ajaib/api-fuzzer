@@ -2,7 +2,6 @@ pipeline {
     agent {
         node {
             label 'macmini'
-            customWorkspace '/var/lib/jenkins/workspace/codeless-api-fuzzer'
         }
     }
     
