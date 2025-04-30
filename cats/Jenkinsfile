@@ -1,0 +1,51 @@
+pipeline {
+    agent {
+        node {
+            label 'macmini'
+            customWorkspace '/var/lib/jenkins/workspace/codeless-api-fuzzer'
+        }
+    }
+    
+    stages {
+        stage('Clone Git Repo') {
+            steps {
+                script {
+                    git branch: 'main', credentialsId: 'ghJerry', url: 'git@github.com:ajaibid/api-fuzzer.git'
+                }
+            }
+        }
+        
+        stage('Install Dependencies') {
+            steps {
+                dir('cats') {
+                    sh './setup.sh'
+                }
+            }
+        }
+        
+        stage('Run Test') {
+            steps {
+                dir('cats') {
+                    catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                        sh "./run-collectionless.sh ${params.service}"
+                    }
+                }
+            }
+        }
+        
+        stage('Publish Report') {
+            steps {
+                script {
+                    dir('cats') {
+                        sh './report_upload.sh'
+                    }
+                }
+            }
+        }
+    }
+    post { 
+        always { 
+            cleanWs()
+        }
+    }
+}
