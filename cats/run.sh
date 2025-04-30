@@ -14,7 +14,8 @@ if [ ! -d "collections/$ENV" ]; then
     exit 1
 fi
 
-CONFIG_JSON_FILE="collections/${ENV}/${SERVICE}.json"
+
+CONFIG_JSON_FILE="collections/${ENV}/${SERVICE}/path.json"
 
 if [ ! -f "$CONFIG_JSON_FILE" ]; then
     echo "JSON file not found: $CONFIG_JSON_FILE"
