@@ -21,5 +21,13 @@ You can find the list of available services in the `collections` directory, if y
 For additional CATS arguments, kindly refer to the official documentation: https://endava.github.io/cats/docs/commands-and-arguments/arguments
 
 
+## Running security fuzzer
+
+After running the setup and the fuzzer, change the run script into:
+
+```bash
+./bin/cats run ./fuzzers/security/default.yml --contract="$CONTRACT_FILE" --server="$HOST" "$@"
+```
+
 ## Notes
 No sensitive informations on the collections files. Only put publicly available / local contracts here
