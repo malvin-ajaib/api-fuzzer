@@ -21,11 +21,13 @@ VERSION="13.1.1"
 
 FILENAME="cats_${OS}_${ARCH}_${VERSION}.tar.gz"
 
-cd bin
+mkdir -p bin
 
 echo "Downloading cats-${VERSION}..."
 
 tar xvzf - < <(curl -sSL "https://github.com/Endava/cats/releases/download/cats-${VERSION}/${FILENAME}")
+
+mv cats bin/
 
 echo "Installed cats-${VERSION} successfully!"
 
