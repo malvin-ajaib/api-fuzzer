@@ -6,14 +6,6 @@ pipeline {
     }
     
     stages {
-        stage('Clone Git Repo') {
-            steps {
-                script {
-                    git branch: 'main', credentialsId: 'ghJerry', url: 'git@github.com:ajaibid/api-fuzzer.git'
-                }
-            }
-        }
-        
         stage('Install Dependencies') {
             steps {
                 dir('cats') {
@@ -24,13 +16,17 @@ pipeline {
         
         stage('Run Test') {
             steps {
-                dir('cats') {
-                    catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                script {
+                    dir('cats') {
                         if (params.blackbox) {
-                            sh "./run_collectionless.sh ${params.service}" --blackbox
+                            catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                                sh "./run_collectionless.sh ${params.service}  --blackbox"
+                            }
                         }
                         else {
-                            sh "./run_collectionless.sh ${params.service}"
+                            catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                                sh "./run_collectionless.sh ${params.service}"
+                            }
                         }
                     }
                 }
