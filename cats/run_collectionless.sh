@@ -19,12 +19,9 @@ split_swagger_url() {
   if [[ "$path" == api/* ]]; then
     host="$origin/api/"
     docs="${path#api/}"
-  elif [[ "$path" == swagger-ui/* ]]; then
+  else
     host="$origin/"
     docs="$path"
-  else
-    echo "❌ Unsupported Swagger path format in URL: $url" >&2
-    return 1
   fi
 
   eval "$__host_var=\"$host\""
