@@ -1,0 +1,10 @@
+/v1/internal/cfd-trading/open-position/{positionId}:
+  positionId: 3
+/v1/cfd-trading/position/{positionId}:
+  positionId: 3
+/v1/cfd-trading/orders/{orderId}:
+  orderId: 1
+/v1/cfd-trading/orders:
+  pageSize: 10
+/v1/cfd-trading/orders/history:
+  pageSize: 10

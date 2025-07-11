@@ -1,5 +1,24 @@
 #!/bin/bash
 
+HEADER_FLAG=false
+DATA_FLAG=false
+
+while getopts ":hd" opt; do
+  case $opt in
+    h)
+      HEADER_FLAG=true
+      ;;
+    d)
+      DATA_FLAG=true
+      ;;
+    \?)
+      echo "Invalid option: -$OPTARG"
+      exit 1
+      ;;
+  esac
+done
+shift $((OPTIND - 1))
+
 if [ "$#" -lt 2 ]; then
     echo "Usage: $0 <ENV> <service> [additional cats parameters]"
     exit 1
@@ -31,9 +50,12 @@ CONTRACT_FILE="tmp/openapi.json"
 
 curl -sSL "$HOST$OPENAPI_PATH" > "$CONTRACT_FILE"
 
-# Running custom fuzzers
-#./bin/cats run fuzzers/security/default.yml --contract="$CONTRACT_FILE" --server="$HOST" "$@"
+EXTRA_ARGS=()
+if [ "$HEADER_FLAG" = true ]; then
+  EXTRA_ARGS+=(--headers="collections/${ENV}/${SERVICE}/headers.yaml")
+fi
+if [ "$DATA_FLAG" = true ]; then
+  EXTRA_ARGS+=(--refData="collections/${ENV}/${SERVICE}/reference_data.yaml")
+fi
 
-./bin/cats --contract="$CONTRACT_FILE" --server="$HOST" "$@"
-
-exit 0
+./bin/cats --contract="$CONTRACT_FILE" --server="$HOST" "${EXTRA_ARGS[@]}" "$@"

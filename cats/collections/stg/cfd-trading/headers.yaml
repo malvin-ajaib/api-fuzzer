@@ -1,0 +1,8 @@
+all:
+  User-id: 1
+# /v1/cfd-trading/open-position:
+#   User-id: 1
+# /v1/cfd-trading/open-position/{positionId}:
+#   User-id: 1
+# /v1/cfd-trading/orders:
+#   User-id: 1
