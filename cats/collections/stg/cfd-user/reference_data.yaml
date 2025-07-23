@@ -1,0 +1,10 @@
+/v1/internal/cfd-user/account/{ajaibId}/{loginId}/info:
+  ajaibId: 122369
+  loginId: 7877
+/v1/internal/cfd-user/account/{ajaibId}/info:
+  ajaibId: 122369
+  groupType: "AJAIB_DEMO"
+/v1/cfd-user/account/info:
+  groupType: "AJAIB_DEMO"
+/v1/cfd-user/account/balance/deposit:
+  amount: 100
