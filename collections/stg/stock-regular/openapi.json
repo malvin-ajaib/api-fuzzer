@@ -2139,9 +2139,6 @@
           "period": {
             "type": "string"
           },
-          "advanced_order": {
-            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest"
-          },
           "trading_mode": {
             "type": "string",
             "enum": [
@@ -2149,13 +2146,16 @@
               "PRO"
             ]
           },
-          "gtc_order_id": {
-            "type": "string"
-          },
           "metadata": {
-            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderMetadata"
+            "type": "object",
+            "properties": {
+              "pooling_eligible": {
+                "type": "boolean"
+              }
+            }
           }
-        }
+        },
+        "description": "Trimmed for fuzzing to the fields qa-test-automation sends (stockSellMarket). Removed: advanced_order, gtc_order_id, and metadata fields other than pooling_eligible. ./run.sh -r restores the full schema."
       },
       "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest": {
         "properties": {
@@ -2294,8 +2294,20 @@
           "period": {
             "type": "string"
           },
-          "orderNo": {
-            "type": "string"
+          "trading_mode": {
+            "type": "string",
+            "enum": [
+              "LITE",
+              "PRO"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "pooling_eligible": {
+                "type": "boolean"
+              }
+            }
           },
           "accountType": {
             "type": "string",
@@ -2308,36 +2320,37 @@
               "DEFAULT"
             ]
           },
-          "affiliate_id": {
-            "type": "string"
-          },
           "automation_orders": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.automation.AutomationOrderItem"
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "STOP_LOSS",
+                    "TAKE_PROFIT"
+                  ]
+                },
+                "trigger_price": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "trigger_type": {
+                  "type": "string"
+                }
+              }
             }
-          },
-          "advanced_order": {
-            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest"
-          },
-          "trading_mode": {
-            "type": "string",
-            "enum": [
-              "LITE",
-              "PRO"
-            ]
-          },
-          "bundle_id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "gtc_order_id": {
-            "type": "string"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderMetadata"
           }
-        }
+        },
+        "required": [
+          "ticker_code",
+          "price",
+          "lot",
+          "board",
+          "period"
+        ],
+        "description": "Trimmed for fuzzing to the fields qa-test-automation sends (stockBuyMarket) plus accountType and automation_orders (without trigger_percentage). Removed: orderNo, affiliate_id, advanced_order, bundle_id, gtc_order_id, and metadata fields other than pooling_eligible. ./run.sh -r restores the full schema."
       },
       "com.ajaib.stock.regular.dto.order.BulkWithdrawRequest": {
         "properties": {

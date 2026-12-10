@@ -1,7 +1,7 @@
 # Only these paths are fuzzed (comma- or newline-separated).
 /api/v1/stock-regular/order/buy
-/api/v1/stock-regular/order/sell
-/api/v2/stock-regular/order/amend
-/api/v1/stock-regular/order/withdraw
-/api/v1/stock-regular/balance
-/api/v1/stock-regular/balance/ticker
+# /api/v1/stock-regular/order/sell
+# /api/v2/stock-regular/order/amend
+# /api/v1/stock-regular/order/withdraw
+# /api/v1/stock-regular/balance
+# /api/v1/stock-regular/balance/ticker

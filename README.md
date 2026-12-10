@@ -33,6 +33,7 @@ These files in the service folder are applied automatically when they exist (com
 
 - `paths.txt` limits fuzzing to the listed paths
 - `skipPaths.txt` excludes paths
+- `skipFuzzers.txt` lists fuzzers this service never runs (e.g. `OnlyRequiredFields`); it adds to `-n` and `--skipFuzzers`
 
 Any other CATS argument is passed through, for example `--profile=quick`, `--blackbox`, `--dryRun` or `--maxRequestsPerMinute=300`.
 
@@ -103,7 +104,7 @@ Pass the full OpenAPI URL. The server is worked out from it (an `/api/` prefix i
 
 ## Running the security fuzzer
 
-Runs the custom payloads in `fuzzers/security/` and takes the same flags as `run.sh`. `paths.txt` and `skipPaths.txt` are not applied here because `cats run` doesn't support them.
+Runs the custom payloads in `fuzzers/security/` and takes the same flags as `run.sh`. `paths.txt`, `skipPaths.txt` and `skipFuzzers.txt` are not applied here because `cats run` doesn't support them.
 
 ```bash
 ./run_security.sh -h stg stock-regular

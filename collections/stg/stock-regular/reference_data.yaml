@@ -1,38 +1,44 @@
 # Fixed values CATS keeps in every request (use with ./run.sh -d ...).
-# Values come from qa-test-automation (order_buy.step.ts, gtc.spec.ts).
-# - cats_remove_field: leave the field out (optional blocks that make valid requests fail).
+# Bodies match qa-test-automation (tests/api/collections/stock/steps/*.step.ts):
+#   buy      -> stockBuyMarket(orderType LIMIT)  order_buy.step.ts
+#   sell     -> stockSellMarket                  order_sell.step.ts
+#   amend    -> stockAmendMarket                 amend.step.ts
+#   withdraw -> stockWithdrawMarket              withdraw.step.ts
+# - cats_remove_field: leave the field out (the QA tests never send it).
+#   Note: a fuzzer that targets a removed field gets its change removed too, so it sends a valid request.
+# - a#b: nested field b inside object a.
 # - $$VAR: read from .env. STOCK_ORDER_NO / STOCK_IDX_NO must be an open order on the test account.
-# Fuzzers still mutate these fields one at a time; refData only pins the other fields.
+# Fuzzers still mutate the pinned fields one at a time; refData only pins the other fields.
 
 /api/v1/stock-regular/order/buy:
   ticker_code: BBCA
   board: ORG
-  # gtc = LIMIT order, fak = MARKET order
+  # gtc = LIMIT order, fak = MARKET order (QA: period = orderType === "MARKET" ? "fak" : "gtc")
   period: gtc
   trading_mode: PRO
   lot: 1
   # LIMIT price: must be on the tick size and inside the daily price limits for BBCA
   price: 9000
-  # not sent by the QA tests; set to REG if the service needs it
-  accountType: cats_remove_field
-  metadata: cats_remove_field
-  advanced_order: cats_remove_field
-  automation_orders: cats_remove_field
-  orderNo: cats_remove_field
-  affiliate_id: cats_remove_field
-  bundle_id: cats_remove_field
-  gtc_order_id: cats_remove_field
+  metadata#pooling_eligible: true
+  # Regular (cash) account
+  accountType: REG
+  automation_orders[0]#type: STOP_LOSS
+  automation_orders[0]#trigger_type: LIMIT
+  automation_orders[1]#type: TAKE_PROFIT
+  automation_orders[1]#trigger_type: LIMIT
+  # No cats_remove_field needed: fields QA never sends were deleted from BuyOrderRequest in openapi.json,
+  # so CATS neither sends nor fuzzes them.
 
 /api/v1/stock-regular/order/sell:
   ticker_code: BMRI
   board: ORG
+  # QA always sells with fak (MARKET). gtc keeps it a LIMIT order at the price below instead.
   period: gtc
   trading_mode: PRO
   lot: 1
   price: 4100
-  metadata: cats_remove_field
-  advanced_order: cats_remove_field
-  gtc_order_id: cats_remove_field
+  metadata#pooling_eligible: true
+  # No cats_remove_field needed: fields QA never sends were deleted from SellOrderRequest in openapi.json.
 
 /api/v1/stock-regular/order/amend:
   ticker_code: BBCA
@@ -40,8 +46,17 @@
   idxno: $$STOCK_IDX_NO
   lot: 1
   price: 9000
+  # QA sends both automation orders with trigger_price 0 (no stop loss / take profit).
+  # Arrays are set per element with [index]; a YAML list here makes CATS fail with "Unexpected exception".
+  automation_orders[0]#type: STOP_LOSS
+  automation_orders[0]#trigger_type: LIMIT
+  automation_orders[0]#trigger_price: 0.0
+  automation_orders[0]#trigger_percentage: cats_remove_field
+  automation_orders[1]#type: TAKE_PROFIT
+  automation_orders[1]#trigger_type: LIMIT
+  automation_orders[1]#trigger_price: 0.0
+  automation_orders[1]#trigger_percentage: cats_remove_field
   advanced_order: cats_remove_field
-  automation_orders: cats_remove_field
   expiry: cats_remove_field
 
 /api/v2/stock-regular/order/amend:
@@ -50,8 +65,17 @@
   idxno: $$STOCK_IDX_NO
   lot: 1
   price: 9000
+  # QA sends both automation orders with trigger_price 0 (no stop loss / take profit).
+  # Arrays are set per element with [index]; a YAML list here makes CATS fail with "Unexpected exception".
+  automation_orders[0]#type: STOP_LOSS
+  automation_orders[0]#trigger_type: LIMIT
+  automation_orders[0]#trigger_price: 0.0
+  automation_orders[0]#trigger_percentage: cats_remove_field
+  automation_orders[1]#type: TAKE_PROFIT
+  automation_orders[1]#trigger_type: LIMIT
+  automation_orders[1]#trigger_price: 0.0
+  automation_orders[1]#trigger_percentage: cats_remove_field
   advanced_order: cats_remove_field
-  automation_orders: cats_remove_field
   expiry: cats_remove_field
 
 /api/v1/stock-regular/order/withdraw:
