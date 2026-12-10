@@ -1,0 +1,9 @@
+{
+    "_comment": "Requests go through the Android gateway (JWT checked there, behind Cloudflare). url_ios is the iOS gateway; url_internal skips the gateway. Swap one into url to switch.",
+    "url": "https://sm-oid.ajaib.tech",
+    "url_ios": "https://sm-ple.ajaib.tech",
+    "url_internal": "http://stock-regular-http.stg.ajaib.int",
+    "openapi_host": "http://stock-regular-http.stg.ajaib.int",
+    "openapi_path": "/v3/api-docs",
+    "contract_file": "openapi.json"
+}

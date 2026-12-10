@@ -1,0 +1,18 @@
+# Android headers, same as DEFAULT_ANDROID_HEADERS in qa-test-automation (libs/api/headers.ts).
+# Authorization: auth_script -> filled by auth_refresh.sh (get_token.py) when running ./run.sh -t ...
+#   Without -t, replace it with $$STOCK_AUTH and put "jwt <token>" in .env yourself.
+# Values starting with $$ are read from environment variables or .env (gitignored).
+# x-device-signature must match the one used at login (STOCK_DEVICE_SIGNATURE, default qa-test-automation).
+all:
+  Authorization: auth_script
+  user-id: $$STOCK_USER_ID
+  x-device-signature: $$STOCK_DEVICE_SIGNATURE
+  X-Android-Ver-Name: "2.76.0-STG (123)"
+  X-Android-Ver-Id: C505732A-8D5F-4EEC-A5D5-F1FEAF483100
+  X-Android-Ver-Code: "5.1.0"
+  x-device-name: QA Automation
+  x-platform: ANDROID
+  X-Product: STOCK-MF
+  x-app-mode: PRO
+  Accept-Language: id
+  User-Agent: Android-Automation

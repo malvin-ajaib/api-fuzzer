@@ -1,7 +1,7 @@
 # SecurityFuzzer flow (CATS 15.x+ `steps:` + `fuzz:` format).
 # The old path-grouped format (`all:` / targetFieldTypes / stringsFile) runs no tests on 15.x
 # and is removed in CATS 16.0.0.
-# Paths are relative to the cats/ folder, where run_security.sh runs from.
+# Paths are relative to the repo root, where run_security.sh runs from.
 steps:
   - name: "DefaultSecurityFuzzer"
     description: "Run Default Security Fuzzer Scenarios"

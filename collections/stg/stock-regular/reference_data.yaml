@@ -1,0 +1,62 @@
+# Fixed values CATS keeps in every request (use with ./run.sh -d ...).
+# Values come from qa-test-automation (order_buy.step.ts, gtc.spec.ts).
+# - cats_remove_field: leave the field out (optional blocks that make valid requests fail).
+# - $$VAR: read from .env. STOCK_ORDER_NO / STOCK_IDX_NO must be an open order on the test account.
+# Fuzzers still mutate these fields one at a time; refData only pins the other fields.
+
+/api/v1/stock-regular/order/buy:
+  ticker_code: BBCA
+  board: ORG
+  # gtc = LIMIT order, fak = MARKET order
+  period: gtc
+  trading_mode: PRO
+  lot: 1
+  # LIMIT price: must be on the tick size and inside the daily price limits for BBCA
+  price: 9000
+  # not sent by the QA tests; set to REG if the service needs it
+  accountType: cats_remove_field
+  metadata: cats_remove_field
+  advanced_order: cats_remove_field
+  automation_orders: cats_remove_field
+  orderNo: cats_remove_field
+  affiliate_id: cats_remove_field
+  bundle_id: cats_remove_field
+  gtc_order_id: cats_remove_field
+
+/api/v1/stock-regular/order/sell:
+  ticker_code: BMRI
+  board: ORG
+  period: gtc
+  trading_mode: PRO
+  lot: 1
+  price: 4100
+  metadata: cats_remove_field
+  advanced_order: cats_remove_field
+  gtc_order_id: cats_remove_field
+
+/api/v1/stock-regular/order/amend:
+  ticker_code: BBCA
+  orderno: $$STOCK_ORDER_NO
+  idxno: $$STOCK_IDX_NO
+  lot: 1
+  price: 9000
+  advanced_order: cats_remove_field
+  automation_orders: cats_remove_field
+  expiry: cats_remove_field
+
+/api/v2/stock-regular/order/amend:
+  ticker_code: BBCA
+  orderno: $$STOCK_ORDER_NO
+  idxno: $$STOCK_IDX_NO
+  lot: 1
+  price: 9000
+  advanced_order: cats_remove_field
+  automation_orders: cats_remove_field
+  expiry: cats_remove_field
+
+/api/v1/stock-regular/order/withdraw:
+  ticker_code: BBCA
+  orderno: $$STOCK_ORDER_NO
+
+/api/v1/stock-regular/balance/ticker:
+  stock_code: BBCA

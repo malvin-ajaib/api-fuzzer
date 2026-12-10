@@ -1,0 +1,3414 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "stock",
+    "version": "-"
+  },
+  "servers": [
+    {
+      "url": "http://stock-regular-http.stg.ajaib.int",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "git.branch"
+    },
+    {
+      "name": "git.commit.id"
+    }
+  ],
+  "paths": {
+    "/api/v1/stock-regular/account": {
+      "get": {
+        "tags": [
+          "account-controller"
+        ],
+        "operationId": "stock-api-getUserStatus",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.account.AccountStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/account/status": {
+      "post": {
+        "tags": [
+          "account-internal-controller"
+        ],
+        "operationId": "stock-api-getUserBalance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.account.AccountStatusUpdateMessage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/account/{ajaibId}": {
+      "get": {
+        "tags": [
+          "account-internal-controller"
+        ],
+        "operationId": "stock-api-getUserStatus_1",
+        "parameters": [
+          {
+            "name": "ajaibId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.account.AccountStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "account-internal-controller"
+        ],
+        "operationId": "stock-api-clearUserStatus",
+        "parameters": [
+          {
+            "name": "ajaibId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.account.AccountStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/whitelist/account": {
+      "get": {
+        "tags": [
+          "account-whitelist-controller"
+        ],
+        "operationId": "stock-api-whitelist",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/whitelist/account/bulk-insert": {
+      "post": {
+        "tags": [
+          "account-whitelist-internal-controller"
+        ],
+        "operationId": "stock-api-bulkInsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.whitelist.AccountWhitelistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/whitelist/account": {
+      "get": {
+        "tags": [
+          "account-whitelist-internal-controller"
+        ],
+        "operationId": "stock-api-whitelist_1",
+        "parameters": [
+          {
+            "name": "ajaib_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "account_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "ALL",
+              "enum": [
+                "REG",
+                "ODT",
+                "MARGIN",
+                "ALL",
+                "IDSS",
+                "DEFAULT"
+              ]
+            }
+          },
+          {
+            "name": "feature_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TL",
+                "LA",
+                "LA_INTEREST",
+                "GTC",
+                "TL_BP_ADJUSTMENT",
+                "EIPO",
+                "EIPO_TL",
+                "REALIZED_INTEREST_FS",
+                "DT_TO_REG_CONVERSION",
+                "MARGIN_COLLATERAL_LEVEL",
+                "T3_LOAN_UNSUSPENSION",
+                "T3_LOAN_UNSUSPENSION_NEW",
+                "TPLUS_EMAIL_NEW_TEMPLATE",
+                "LIMIT_INCREASE_REQUEST"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/whitelist/account/bulk-delete": {
+      "delete": {
+        "tags": [
+          "account-whitelist-internal-controller"
+        ],
+        "operationId": "stock-api-bulkDelete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.whitelist.AccountWhitelistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/stock-regular/order/amend": {
+      "post": {
+        "tags": [
+          "amend-controller"
+        ],
+        "operationId": "stock-api-amendV2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.AmendOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/bulk-amend": {
+      "post": {
+        "tags": [
+          "amend-controller"
+        ],
+        "operationId": "stock-api-bulkAmend",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BulkAmendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.BulkOrderResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/amend": {
+      "post": {
+        "tags": [
+          "amend-controller"
+        ],
+        "operationId": "stock-api-amend",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.AmendOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/balance": {
+      "get": {
+        "tags": [
+          "balance-controller"
+        ],
+        "operationId": "stock-api-getUserBalance_1",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/balance/ticker": {
+      "get": {
+        "tags": [
+          "balance-controller"
+        ],
+        "operationId": "stock-api-getStockHaircut",
+        "parameters": [
+          {
+            "name": "stock_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/balance": {
+      "get": {
+        "tags": [
+          "balance-internal-controller"
+        ],
+        "operationId": "stock-api-getUserBalance_2",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/balance/ticker": {
+      "get": {
+        "tags": [
+          "balance-internal-controller"
+        ],
+        "operationId": "stock-api-getUserBalance_3",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "stock_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/buy": {
+      "post": {
+        "tags": [
+          "buy-controller"
+        ],
+        "operationId": "stock-api-buy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/order/buy": {
+      "post": {
+        "tags": [
+          "buy-internal-controller"
+        ],
+        "operationId": "stock-api-buy_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/find/{key}": {
+      "get": {
+        "tags": [
+          "cache-controller"
+        ],
+        "operationId": "stock-api-findCacheByKey",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/find-map/{key}": {
+      "get": {
+        "tags": [
+          "cache-controller"
+        ],
+        "operationId": "stock-api-findMap",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/evict/map/{key}": {
+      "delete": {
+        "tags": [
+          "cache-controller"
+        ],
+        "operationId": "stock-api-evictMapKeys",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/evict/key/{key}": {
+      "delete": {
+        "tags": [
+          "cache-controller"
+        ],
+        "operationId": "stock-api-evictKeys",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/fast-trade/withdraw/sell": {
+      "post": {
+        "tags": [
+          "fast-trade-withdraw-controller"
+        ],
+        "operationId": "stock-api-withdrawSell",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/fast-trade/withdraw/buy": {
+      "post": {
+        "tags": [
+          "fast-trade-withdraw-controller"
+        ],
+        "operationId": "stock-api-withdrawBuy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/withdraw": {
+      "post": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-withdraw",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.controller.ForceSellController__WithdrawRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/sync-order": {
+      "post": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-syncOrder",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/sync-order-detail/{id}": {
+      "post": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-syncOrderDetailByTraceId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/retry-order": {
+      "post": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-retryOrder",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/instruction/upload": {
+      "post": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-uploadForceSellInstruction",
+        "parameters": [
+          {
+            "name": "x-ops-user-email",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellInstructionDirectResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/{ajaibId}": {
+      "get": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-getUserForcesellBetweenCreatedAt",
+        "parameters": [
+          {
+            "name": "ajaibId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "start_date_time",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date_time",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.forcesell.ForceSellTransactionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/transaction/log": {
+      "get": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-getForceSellTransactionLog",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "ajaib_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "order_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/force-sell/direct/orders": {
+      "get": {
+        "tags": [
+          "force-sell-controller"
+        ],
+        "operationId": "stock-api-getDirectForceSellTransactions",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "ajaib_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "order_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/scheduler/force-sell/overdue-loan": {
+      "post": {
+        "tags": [
+          "force-sell-scheduler-controller"
+        ],
+        "operationId": "stock-api-runLoanAgingReportScheduler",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/gtc/stock-info": {
+      "get": {
+        "tags": [
+          "gtc-controller"
+        ],
+        "operationId": "stock-api-getStockInfo",
+        "parameters": [
+          {
+            "name": "ticker_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.gtc.StockInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/stock-regular/gtc/stock-info": {
+      "get": {
+        "tags": [
+          "gtc-v-2-controller"
+        ],
+        "operationId": "stock-api-getStockInfoV2",
+        "parameters": [
+          {
+            "name": "ticker_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.gtc.StockInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/portfolio/force-sell/stock": {
+      "get": {
+        "tags": [
+          "portfolio-force-sell-controller"
+        ],
+        "operationId": "stock-api-getPortoToSell",
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.portfolio.PortfolioDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/price/find/{key}": {
+      "get": {
+        "tags": [
+          "price-cache-controller"
+        ],
+        "operationId": "stock-api-findCacheByKey_1",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/cache/price/evict/key/{key}": {
+      "delete": {
+        "tags": [
+          "price-cache-controller"
+        ],
+        "operationId": "stock-api-evictKeys_1",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/sell": {
+      "post": {
+        "tags": [
+          "sell-controller"
+        ],
+        "operationId": "stock-api-sell",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.SellOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/internal/stock-regular/order/sell": {
+      "post": {
+        "tags": [
+          "sell-internal-controller"
+        ],
+        "operationId": "stock-api-sell_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.SellOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/stock-regular/order/withdraw": {
+      "post": {
+        "tags": [
+          "withdraw-controller"
+        ],
+        "operationId": "stock-api-withdrawV2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.WithdrawOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/withdraw": {
+      "post": {
+        "tags": [
+          "withdraw-controller"
+        ],
+        "operationId": "stock-api-withdraw_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.WithdrawOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/bulk-withdraw": {
+      "post": {
+        "tags": [
+          "withdraw-controller"
+        ],
+        "operationId": "stock-api-bulkWithdraw",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BulkWithdrawRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.BulkOrderResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-regular/order/bulk-withdraw/by-filter": {
+      "post": {
+        "tags": [
+          "withdraw-controller"
+        ],
+        "operationId": "stock-api-withdrawBulkByFilter",
+        "parameters": [
+          {
+            "name": "User-Id",
+            "in": "header",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.WithdrawBulkByFilterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.BulkOrderResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.ajaib.stock.regular.dto.BaseResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "type": "object"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.WithdrawOrderRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          },
+          "orderno": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.OrderResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.OrderResponse": {
+        "properties": {
+          "stock": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "volume": {
+            "type": "number",
+            "format": "double"
+          },
+          "board": {
+            "type": "string"
+          },
+          "expiry": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusMessage": {
+            "type": "string"
+          },
+          "orderNo": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.AmendOrderRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "lot": {
+            "type": "number",
+            "format": "double"
+          },
+          "orderno": {
+            "type": "string"
+          },
+          "idxno": {
+            "type": "string"
+          },
+          "automation_orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.automation.AutomationOrderItem"
+            }
+          },
+          "advanced_order": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest"
+          },
+          "expiry": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest": {
+        "properties": {
+          "advanced_order_type": {
+            "type": "string"
+          },
+          "automation_order": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__AutomationOrderRequest"
+          },
+          "trailing_stop_loss": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__TrailingStopLossRequest"
+          },
+          "auto_trading": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__AutoTradingRequest"
+          },
+          "trigger_volume": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__TriggerVolumeRequest"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__AutoTradingRequest": {
+        "properties": {
+          "reference_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "type_status": {
+            "type": "string"
+          },
+          "trigger_price": {
+            "type": "string",
+            "pattern": "^\\d+(\\.0+)?$"
+          },
+          "comparator": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "trigger_start_date": {
+            "type": "string"
+          },
+          "trigger_end_date": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__AutomationOrderRequest": {
+        "properties": {
+          "automation_orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.automation.AutomationOrderItem"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__TrailingStopLossRequest": {
+        "properties": {
+          "trailing_type": {
+            "type": "string"
+          },
+          "trailing_value": {
+            "type": "number"
+          },
+          "trigger_type": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest__TriggerVolumeRequest": {
+        "properties": {
+          "reference_side": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "BID|ASK"
+          },
+          "reference_price": {
+            "type": "number"
+          },
+          "threshold_lot": {
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reference_price",
+          "reference_side",
+          "threshold_lot"
+        ]
+      },
+      "com.ajaib.stock.regular.dto.order.automation.AutomationOrderItem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "STOP_LOSS",
+              "TAKE_PROFIT"
+            ]
+          },
+          "trigger_price": {
+            "type": "number",
+            "format": "double"
+          },
+          "trigger_type": {
+            "type": "string"
+          },
+          "trigger_percentage": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.OrderMetadata": {
+        "properties": {
+          "trading_sub_type": {
+            "type": "string"
+          },
+          "pooling_eligible": {
+            "type": "boolean"
+          },
+          "advanced_order_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "split_order_metadata": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderMetadata__SplitOrderMetadata"
+          },
+          "is_priority_request": {
+            "type": "boolean"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.OrderMetadata__SplitOrderMetadata": {
+        "properties": {
+          "split_into": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distribution_type": {
+            "type": "string",
+            "enum": [
+              "EVEN",
+              "RANDOM"
+            ]
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.SellOrderRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "lot": {
+            "type": "number",
+            "format": "double"
+          },
+          "board": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "advanced_order": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest"
+          },
+          "trading_mode": {
+            "type": "string",
+            "enum": [
+              "LITE",
+              "PRO"
+            ]
+          },
+          "gtc_order_id": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderMetadata"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest": {
+        "properties": {
+          "advanced_order_type": {
+            "type": "string"
+          },
+          "force_sell": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__ForceSellRequest"
+          },
+          "automation_order": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__AutomationOrderRequest"
+          },
+          "auto_trading": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__AutoTradingRequest"
+          },
+          "trigger_volume": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__TriggerVolumeRequest"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__AutoTradingRequest": {
+        "properties": {
+          "reference_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "type_status": {
+            "type": "string"
+          },
+          "trigger_price": {
+            "type": "number"
+          },
+          "comparator": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "trigger_start_date": {
+            "type": "string"
+          },
+          "trigger_end_date": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__AutomationOrderRequest": {
+        "properties": {
+          "reference_id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__ForceSellRequest": {
+        "properties": {
+          "reference_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "type_status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "account_type": {
+            "type": "string"
+          },
+          "force_sell_type": {
+            "type": "string"
+          },
+          "low": {
+            "type": "number",
+            "format": "double"
+          },
+          "high": {
+            "type": "number"
+          },
+          "trigger_price": {
+            "type": "number",
+            "format": "double"
+          },
+          "loan_ratio": {
+            "type": "number"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.SellAdvancedOrderRequest__TriggerVolumeRequest": {
+        "properties": {
+          "reference_side": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "BID|ASK"
+          },
+          "reference_price": {
+            "type": "number"
+          },
+          "threshold_lot": {
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reference_price",
+          "reference_side",
+          "threshold_lot"
+        ]
+      },
+      "com.ajaib.stock.regular.dto.order.BuyOrderRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "lot": {
+            "type": "number",
+            "format": "double"
+          },
+          "board": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "orderNo": {
+            "type": "string"
+          },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "REG",
+              "ODT",
+              "MARGIN",
+              "ALL",
+              "IDSS",
+              "DEFAULT"
+            ]
+          },
+          "affiliate_id": {
+            "type": "string"
+          },
+          "automation_orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.automation.AutomationOrderItem"
+            }
+          },
+          "advanced_order": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BuyAdvancedOrderRequest"
+          },
+          "trading_mode": {
+            "type": "string",
+            "enum": [
+              "LITE",
+              "PRO"
+            ]
+          },
+          "bundle_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gtc_order_id": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.OrderMetadata"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BulkWithdrawRequest": {
+        "properties": {
+          "vendor_order_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 40,
+            "minItems": 1
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.BulkOrderResult": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BulkOrderResult"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BulkOrderResult"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BulkOrderResult": {
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.WithdrawBulkByFilterRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BulkAmendRequest": {
+        "properties": {
+          "stock_code": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.BulkAmendRequest__BulkAmendItem"
+            },
+            "maxItems": 40,
+            "minItems": 1
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.BulkAmendRequest__BulkAmendItem": {
+        "properties": {
+          "vendor_order_id": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "volume": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawRequest": {
+        "properties": {
+          "ticker_code": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.fasttrade.FastTradeWithrawResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "PARTIAL_SUCCESS",
+              "FAILED"
+            ]
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.whitelist.AccountWhitelistRequest": {
+        "properties": {
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "REG",
+              "ODT",
+              "MARGIN",
+              "ALL",
+              "IDSS",
+              "DEFAULT"
+            ]
+          },
+          "feature_name": {
+            "type": "string",
+            "enum": [
+              "TL",
+              "LA",
+              "LA_INTEREST",
+              "GTC",
+              "TL_BP_ADJUSTMENT",
+              "EIPO",
+              "EIPO_TL",
+              "REALIZED_INTEREST_FS",
+              "DT_TO_REG_CONVERSION",
+              "MARGIN_COLLATERAL_LEVEL",
+              "T3_LOAN_UNSUSPENSION",
+              "T3_LOAN_UNSUSPENSION_NEW",
+              "TPLUS_EMAIL_NEW_TEMPLATE",
+              "LIMIT_INCREASE_REQUEST"
+            ]
+          },
+          "ajaib_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.whitelist.AccountWhitelistResponse": {
+        "properties": {
+          "whitelist": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.controller.ForceSellController__WithdrawRequest": {
+        "properties": {
+          "force_sell_type": {
+            "type": "string",
+            "enum": [
+              "RATIO_TRADING_LIMIT",
+              "OVERDUE_LOAN",
+              "DIRECT"
+            ]
+          },
+          "ajaib_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseObject": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "type": "object"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "VOLUME",
+              "VALUE"
+            ]
+          },
+          "stock_code": {
+            "type": "string"
+          },
+          "order_lot": {
+            "type": "number"
+          },
+          "order_price": {
+            "type": "number"
+          },
+          "executed_lot": {
+            "type": "number"
+          },
+          "executed_price": {
+            "type": "number"
+          },
+          "executed_total": {
+            "type": "number"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "order_status": {
+            "type": "string"
+          },
+          "order_status_desc": {
+            "type": "string"
+          },
+          "vendor_order_id": {
+            "type": "string"
+          },
+          "client_account_id": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "transaction_type": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL",
+              "AMEND",
+              "WITHDRAW"
+            ]
+          },
+          "execution_status": {
+            "type": "string",
+            "enum": [
+              "ONPROCESS",
+              "OPEN",
+              "RETRY",
+              "ERROR",
+              "DONE"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "RATIO_TRADING_LIMIT",
+              "OVERDUE_LOAN",
+              "DIRECT"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellInstructionDirectResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.forcesell.ForceSellInstructionDirectResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.forcesell.ForceSellInstructionDirectResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.forcesell.ForceSellInstructionDirectResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.account.AccountStatusUpdateMessage": {
+        "properties": {
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "REG",
+              "ODT",
+              "MARGIN",
+              "ALL",
+              "IDSS",
+              "DEFAULT"
+            ]
+          },
+          "trade_buy_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          },
+          "trade_sell_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.balance.BalanceResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.balance.BalanceResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.balance.BalanceResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.balance.BalanceResponse": {
+        "properties": {
+          "hold_cash": {
+            "type": "number"
+          },
+          "reg_buying_power": {
+            "type": "number"
+          },
+          "tl_buying_power": {
+            "type": "number"
+          },
+          "max_fee": {
+            "type": "number"
+          },
+          "fee": {
+            "type": "number"
+          },
+          "loan_amount": {
+            "type": "number"
+          },
+          "portfolio_value": {
+            "type": "number"
+          },
+          "multiplier": {
+            "type": "number"
+          },
+          "reg_portfolio_value": {
+            "type": "number"
+          },
+          "dt_portfolio_value": {
+            "type": "number"
+          },
+          "reg_portfolio_value_with_haircut": {
+            "type": "number"
+          },
+          "dt_portfolio_value_with_haircut": {
+            "type": "number"
+          },
+          "close_balance": {
+            "type": "number"
+          },
+          "reg_max_fee": {
+            "type": "number"
+          },
+          "excluded": {
+            "type": "boolean"
+          },
+          "cash_available": {
+            "type": "number"
+          },
+          "potential_portfolio_value_with_hair_cut": {
+            "type": "number"
+          },
+          "global_limit_hit": {
+            "type": "boolean"
+          },
+          "is_limit_increase_cta_shown": {
+            "type": "boolean"
+          },
+          "loan_ratio": {
+            "type": "number"
+          },
+          "limit_increase_latest_status": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.account.AccountStatus": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.account.AccountStatus"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.account.AccountStatus"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.account.AccountStatus": {
+        "properties": {
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reg_updated_by": {
+            "type": "string"
+          },
+          "regular_buy_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          },
+          "regular_sell_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          },
+          "dt_buy_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          },
+          "dt_sell_status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPEND_SELL",
+              "SUSPEND_BUY",
+              "FCR_SUSPEND_SELL",
+              "FCR_SUSPEND_BUY",
+              "FC_SUSPEND_SELL",
+              "FC_SUSPEND_BUY",
+              "FCT_SUSPEND_BUY"
+            ]
+          },
+          "regular_buy_suspension_reason": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "UNKNOWN",
+              "CLOSE_MARKET",
+              "RATIO",
+              "MANUAL",
+              "TPLUS"
+            ]
+          },
+          "regular_sell_suspension_reason": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "UNKNOWN",
+              "CLOSE_MARKET",
+              "RATIO",
+              "MANUAL",
+              "TPLUS"
+            ]
+          },
+          "dt_buy_suspension_reason": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "UNKNOWN",
+              "CLOSE_MARKET",
+              "RATIO",
+              "MANUAL",
+              "TPLUS"
+            ]
+          },
+          "dt_sell_suspension_reason": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "UNKNOWN",
+              "CLOSE_MARKET",
+              "RATIO",
+              "MANUAL",
+              "TPLUS"
+            ]
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.gtc.StockInfoResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.gtc.StockInfoResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.gtc.StockInfoResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.gtc.StockInfoResponse": {
+        "properties": {
+          "is_gtc_enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.portfolio.PortfolioDetailDto": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.portfolio.PortfolioDetailDto"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.portfolio.PortfolioDetailDto"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.portfolio.PortfolioDetailDto": {
+        "properties": {
+          "price": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gain": {
+            "type": "number"
+          },
+          "stockName": {
+            "type": "string"
+          },
+          "specialNotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.portfolio.SpecialNotationResponse"
+            }
+          },
+          "isAcceleratedBoardMember": {
+            "type": "boolean"
+          },
+          "stock": {
+            "type": "string"
+          },
+          "avg": {
+            "type": "number",
+            "format": "double"
+          },
+          "shares": {
+            "type": "number",
+            "format": "double"
+          },
+          "lot": {
+            "type": "number",
+            "format": "double"
+          },
+          "beglot": {
+            "type": "number"
+          },
+          "begshares": {
+            "type": "number"
+          },
+          "stockvalue": {
+            "type": "number"
+          },
+          "marketvalue": {
+            "type": "number"
+          },
+          "unrealize": {
+            "type": "number"
+          },
+          "buylot": {
+            "type": "number"
+          },
+          "buyshares": {
+            "type": "number"
+          },
+          "selllot": {
+            "type": "number"
+          },
+          "sellshares": {
+            "type": "number"
+          },
+          "boughtlot": {
+            "type": "number"
+          },
+          "boughtshares": {
+            "type": "number"
+          },
+          "soldlot": {
+            "type": "number"
+          },
+          "soldshares": {
+            "type": "number"
+          },
+          "iconUrl": {
+            "type": "string"
+          },
+          "freezeAssetVolume": {
+            "type": "number"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "delisted": {
+            "type": "boolean"
+          },
+          "orderBookDto": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockdata.OrderBookDto"
+          },
+          "stockTradable": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.sre.StockTradableDto"
+          },
+          "stockStatus": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED",
+              "DELISTED"
+            ]
+          },
+          "returnRate": {
+            "type": "number"
+          },
+          "marketValue": {
+            "type": "number"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.portfolio.SpecialNotationResponse": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.sre.StockTradableDto": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "haircut": {
+            "type": "number"
+          },
+          "multiplier": {
+            "type": "number"
+          },
+          "stockTradableProductType": {
+            "type": "string",
+            "enum": [
+              "EIPO",
+              "ODT",
+              "REG",
+              "IDSS",
+              "MARGIN"
+            ]
+          },
+          "targetRatio": {
+            "type": "number"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockdata.OrderBookDto": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "bid": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "ask": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "arb": {
+            "type": "boolean"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.order.forcesell.ForceSellTransactionDto": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.forcesell.ForceSellTransactionDto"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.order.forcesell.ForceSellTransactionDto"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.order.forcesell.ForceSellTransactionDto": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ajaib_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "VOLUME",
+              "VALUE"
+            ]
+          },
+          "order_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "transaction_id": {
+            "type": "string"
+          },
+          "transaction_type": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL",
+              "AMEND",
+              "WITHDRAW"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ]
+          },
+          "stock_code": {
+            "type": "string"
+          },
+          "stock_price": {
+            "type": "number"
+          },
+          "stock_vol": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "idx_order_id": {
+            "type": "string"
+          },
+          "vendor_order_id": {
+            "type": "string"
+          },
+          "board": {
+            "type": "string"
+          },
+          "expiry": {
+            "type": "string"
+          },
+          "order_status": {
+            "type": "string"
+          },
+          "order_status_desc": {
+            "type": "string"
+          },
+          "client_account_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "RATIO_TRADING_LIMIT",
+              "OVERDUE_LOAN",
+              "DIRECT"
+            ]
+          },
+          "execution_status": {
+            "type": "string",
+            "enum": [
+              "ONPROCESS",
+              "OPEN",
+              "RETRY",
+              "ERROR",
+              "DONE"
+            ]
+          },
+          "total_retry": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "scheduled_retry": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lowest_ask": {
+            "type": "number"
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "future_interest_amount": {
+            "type": "number"
+          },
+          "ratio_fs_metadata": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.stockjeus.ForceSellRatioOrderMetadata"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "executed_total": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "triggered_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "execution_done": {
+            "type": "boolean"
+          },
+          "recreate_order": {
+            "type": "boolean"
+          },
+          "transaction_done_or_error": {
+            "type": "boolean"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.stockjeus.ForceSellRatioOrderMetadata": {
+        "properties": {
+          "loan_ratio": {
+            "type": "number"
+          },
+          "loan_amount": {
+            "type": "number"
+          },
+          "reg_portfolio_amount": {
+            "type": "number"
+          },
+          "dt_portfolio_amount": {
+            "type": "number"
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.BaseResponseCom.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse": {
+        "properties": {
+          "err_code": {
+            "type": "string"
+          },
+          "err_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+            }
+          }
+        }
+      },
+      "com.ajaib.stock.regular.dto.PageResultResponseCom.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "next": {
+            "type": "string"
+          },
+          "previous": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.ajaib.stock.regular.dto.forcesell.ForceSellTransactionLogResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}
