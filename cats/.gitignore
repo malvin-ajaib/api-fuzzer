@@ -1,5 +1,6 @@
 bin/**
 tmp
-cats-report
+cats-report*
 collections/local
 *.zip
+*.xlsx

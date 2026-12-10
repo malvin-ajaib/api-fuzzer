@@ -24,8 +24,8 @@ split_swagger_url() {
     docs="$path"
   fi
 
-  eval "$__host_var=\"$host\""
-  eval "$__docs_var=\"$docs\""
+  printf -v "$__host_var" '%s' "$host"
+  printf -v "$__docs_var" '%s' "$docs"
 
   return 0
 }
@@ -35,14 +35,18 @@ if [ "$#" -lt 1 ]; then
     exit 1
 fi
 
-SERVICE=$(echo "$1" | tr '[:upper:]' '[:lower:]')
+# Keep the URL as given: OpenAPI paths can be case-sensitive.
+SERVICE="$1"
 shift 1
 
 mkdir -p tmp
 
 CONTRACT_FILE="tmp/openapi.json"
 
-curl -sSL "$SERVICE" > "$CONTRACT_FILE"
+if ! curl -fsSL "$SERVICE" > "$CONTRACT_FILE"; then
+  echo "❌ Could not download the OpenAPI contract from $SERVICE"
+  exit 1
+fi
 
 if split_swagger_url "$SERVICE" HOST DOC_PATH; then
     echo "✅ Successfully URL: $HOST, fuzzing now..."

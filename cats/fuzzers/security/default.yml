@@ -1,9 +1,16 @@
-all:
-    test_1:
-      description: "Run Default Security Fuzzer Scenarios"
-      name: "DefaultSecurityFuzzer"
-      expectedResponseCode: 400
-      httpMethod: all
-      targetFieldTypes:
+# SecurityFuzzer flow (CATS 15.x+ `steps:` + `fuzz:` format).
+# The old path-grouped format (`all:` / targetFieldTypes / stringsFile) runs no tests on 15.x
+# and is removed in CATS 16.0.0.
+# Paths are relative to the cats/ folder, where run_security.sh runs from.
+steps:
+  - name: "DefaultSecurityFuzzer"
+    description: "Run Default Security Fuzzer Scenarios"
+    # Every HTTP method on every path in the contract
+    ALL: "all"
+    fuzz:
+      # Replace the whole request body with each payload
+      fieldTypes:
         - http_body
-      stringsFile: fuzzers/security/main.txt
+      payloadsFile: "fuzzers/security/main.txt"
+    expect:
+      status: [400]
