@@ -1,3 +1,0 @@
-/v1/cfd-trading/orders/*
-
-./run.sh stg cfd-trading --paths="/v1/cfd-trading/orders/*"

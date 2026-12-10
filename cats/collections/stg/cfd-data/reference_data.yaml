@@ -1,0 +1,13 @@
+/v1/cfd-data/chart:
+  symbol: XAUUSD
+/v1/cfd-data/symbols:
+  active: true
+  page: 1
+  sorting: asc
+/v1/cfd-data/symbols/{symbol}:
+  symbol: XAUUSD
+/v1/cfd-data/symbols/MT5:
+  active: true
+  sorting: asc
+/v1/cfd-data/symbols/MT5/{symbol}:
+  symbol: XAUUSD

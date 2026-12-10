@@ -17,11 +17,12 @@ case $ARCH in
     *) echo "Unsupported architecture: $ARCH"; exit 1;;
 esac
 
-VERSION="13.3.2"
+VERSION="${CATS_VERSION:-15.6.0}"
 
 FILENAME="cats_${OS}_${ARCH}_${VERSION}.tar.gz"
 
 mkdir -p bin
+rm -f bin/cats
 
 echo "Downloading cats-${VERSION}..."
 
