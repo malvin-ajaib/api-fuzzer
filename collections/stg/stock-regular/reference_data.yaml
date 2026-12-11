@@ -14,7 +14,8 @@
   ticker_code: BBCA
   board: ORG
   # gtc = LIMIT order, fak = MARKET order (QA: period = orderType === "MARKET" ? "fak" : "gtc")
-  period: gtc
+  orderType: LIMIT
+  period: day
   trading_mode: PRO
   lot: 1
   # LIMIT price: must be on the tick size and inside the daily price limits for BBCA
@@ -33,7 +34,8 @@
   ticker_code: BMRI
   board: ORG
   # QA always sells with fak (MARKET). gtc keeps it a LIMIT order at the price below instead.
-  period: gtc
+  orderType: LIMIT
+  period: day
   trading_mode: PRO
   lot: 1
   price: 4100

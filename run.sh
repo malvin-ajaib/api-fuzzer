@@ -1,10 +1,9 @@
 #!/bin/bash
 
-# Usage: ./run.sh [-h] [-d] [-r] [-n] [-t] <ENV> <service> [additional cats parameters]
+# Usage: ./run.sh [-h] [-d] [-r] [-t] <ENV> <service> [additional cats parameters]
 #   -h  send collections/<ENV>/<service>/headers.yaml
 #   -d  use collections/<ENV>/<service>/reference_data.yaml
 #   -r  re-download the stored contract_file from url + openapi_path before running
-#   -n  negative tests only: skip fuzzers that send valid data and expect 2XX
 #   -t  log in with get_token.py first, and let CATS refresh the token every AUTH_REFRESH_SECONDS (default 300)
 #       (headers set to auth_script get the token)
 # collections/<ENV>/<service>/skipPaths.txt, paths.txt and skipFuzzers.txt are applied automatically when present (normal runs only).
@@ -14,22 +13,15 @@ HEADER_FLAG=false
 DATA_FLAG=false
 
 REFRESH_FLAG=false
-NEGATIVE_FLAG=false
 TOKEN_FLAG=false
 
-# Fuzzers that send valid data and expect a 2XX response (skipped with -n).
-POSITIVE_FUZZERS="HappyPath,OnlyRequiredFields,DefaultValuesInFields,ExamplesFields,IterateThroughEnumValuesFields,MinLengthExactValuesInStringFields,MaxLengthExactValuesInStringFields,MinimumExactNumbersInNumericFields,MaximumExactNumbersInNumericFields,AllFieldsAtMaxBoundary"
-
-while getopts ":hdrnt" opt; do
+while getopts ":hdrt" opt; do
   case $opt in
     t)
       TOKEN_FLAG=true
       ;;
     r)
       REFRESH_FLAG=true
-      ;;
-    n)
-      NEGATIVE_FLAG=true
       ;;
     h)
       HEADER_FLAG=true
@@ -46,7 +38,7 @@ done
 shift $((OPTIND - 1))
 
 if [ "$#" -lt 2 ]; then
-    echo "Usage: $0 [-h] [-d] [-r] [-n] [-t] <ENV> <service> [additional cats parameters]"
+    echo "Usage: $0 [-h] [-d] [-r] [-t] <ENV> <service> [additional cats parameters]"
     exit 1
 fi
 
@@ -133,18 +125,13 @@ if [ -f "$PATHS_FILE" ] && [ -z "$CATS_CUSTOM_FUZZER" ]; then
 fi
 
 SKIP_FUZZERS_FILE="${SERVICE_DIR}/skipFuzzers.txt"
-# Fuzzers this service never runs (same format as paths.txt). Combines with -n and --skipFuzzers on the command line.
+# Fuzzers this service never runs (same format as paths.txt). Combines with --skipFuzzers on the command line.
 if [ -f "$SKIP_FUZZERS_FILE" ] && [ -z "$CATS_CUSTOM_FUZZER" ]; then
   SKIP_FUZZERS=$(grep -v '^[[:space:]]*#' "$SKIP_FUZZERS_FILE" | tr '\n' ',' | tr -d '[:space:]' | sed -E 's/,+/,/g; s/^,//; s/,$//')
   if [ -n "$SKIP_FUZZERS" ]; then
     echo "Skipping fuzzers: $SKIP_FUZZERS"
     EXTRA_ARGS+=(--skipFuzzers="$SKIP_FUZZERS")
   fi
-fi
-
-if [ "$NEGATIVE_FLAG" = true ] && [ -z "$CATS_CUSTOM_FUZZER" ]; then
-  echo "Negative tests only, skipping: $POSITIVE_FUZZERS"
-  EXTRA_ARGS+=(--skipFuzzers="$POSITIVE_FUZZERS")
 fi
 
 if [ "$HEADER_FLAG" = true ] && [ "$TOKEN_FLAG" = false ] && grep -q 'auth_script' "${SERVICE_DIR}/headers.yaml" 2>/dev/null; then

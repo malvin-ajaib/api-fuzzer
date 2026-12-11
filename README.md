@@ -27,13 +27,12 @@ open cats-report/index.html
 | `-d` | Use `collections/<ENV>/<service>/reference_data.yaml` |
 | `-r` | Re-download the stored spec (`contract_file`) from `url` + `openapi_path`; if that fails, the stored copy is kept |
 | `-t` | Log in with `get_token.py` first, then let CATS refresh the token every `AUTH_REFRESH_SECONDS` (default 300) |
-| `-n` | Negative tests only: skip fuzzers that send valid data and expect 2XX (HappyPath, OnlyRequiredFields, ExamplesFields, …) |
 
 These files in the service folder are applied automatically when they exist (comma- or newline-separated, `#` comments allowed):
 
 - `paths.txt` limits fuzzing to the listed paths
 - `skipPaths.txt` excludes paths
-- `skipFuzzers.txt` lists fuzzers this service never runs (e.g. `OnlyRequiredFields`); it adds to `-n` and `--skipFuzzers`
+- `skipFuzzers.txt` lists fuzzers this service never runs (e.g. `HappyPath`, `OnlyRequiredFields`); it adds to any `--skipFuzzers` you pass. stock-regular uses it to skip the positive fuzzers (valid data, expect 2XX), because each successful buy or sell places a real order
 
 Any other CATS argument is passed through, for example `--profile=quick`, `--blackbox`, `--dryRun` or `--maxRequestsPerMinute=300`.
 
@@ -87,12 +86,6 @@ To test only the request body and query parameters (no header or HTTP-level test
 ```
 
 `--checkHeaders` and `--checkHttp` do the same for the other two categories.
-
-Combine with `-n` for negative body tests only:
-
-```bash
-./run.sh -h -d -n stg stock-regular --profile=quick --checkFields
-```
 
 ## Running without a collection
 

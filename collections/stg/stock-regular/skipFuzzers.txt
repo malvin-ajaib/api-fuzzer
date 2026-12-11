@@ -1,4 +1,16 @@
 # Fuzzers never run for this service (comma- or newline-separated, # comments allowed).
+
+# Positive fuzzers: they send valid data and expect 2XX, so each run on /buy or /sell places a real order.
+HappyPath
+DefaultValuesInFields
+ExamplesFields
+IterateThroughEnumValuesFields
+MinLengthExactValuesInStringFields
+MaxLengthExactValuesInStringFields
+MinimumExactNumbersInNumericFields
+MaximumExactNumbersInNumericFields
+AllFieldsAtMaxBoundary
+
 # OnlyRequiredFields: the spec marks almost nothing as required, so it sends a near-empty body and expects 2XX.
 OnlyRequiredFields
 # RemoveFields: removes fields one at a time and expects 2XX for anything not marked required, which is almost every field here.
